@@ -1,0 +1,42 @@
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions
+from selenium.webdriver.support.wait import WebDriverWait
+
+
+class Checkout_Confirmation:
+    def __init__(self, driver):
+        self.driver = driver
+        self.checkout_button = (By.CSS_SELECTOR, "button[class='btn btn-success']")
+        self.county_input = (By.CSS_SELECTOR, "input[id='country']")
+        self.county_option = (By.LINK_TEXT, "India")
+        self.checkbox = (By.XPATH, "//[@class='checkbox checkbox']")
+        self.submit_button = (By.CSS_SELECTOR, "[type='submit']")
+        self.success_message = (By.CLASS_NAME, "alert-success")
+
+
+
+    def checkout(self):
+        self.driver.find_element(*self.checkout_button).click()
+
+
+
+    def enter_delivery_address(self, countryName):
+
+        self.driver.find_element(*self.county_input).send_keys(countryName)
+        wait = WebDriverWait(self.driver, 10)
+        wait.until(expected_conditions.presence_of_element_located((self.county_option)))
+        self.driver.find_element(*self.county_option).click()
+        #checkbox = self.driver.find_element(*self.checkbox)
+        #self.driver.execute_script("arguments[0].click();", checkbox)
+        #self.driver.find_element(By.CSS_SELECTOR, "input[type='submit']").click()
+        self.driver.find_element(*self.checkbox).click()
+        self.driver.find_element(*self.submit_button).click()
+
+
+
+
+
+    def validate_order(self):
+        successText = self.driver.find_element(*self.success_message).text
+        assert "Success! Thank you!" in successText
+

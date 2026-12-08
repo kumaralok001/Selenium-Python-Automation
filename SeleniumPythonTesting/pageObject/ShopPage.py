@@ -19,7 +19,7 @@ class ShopPage:
 
         for product in products:
             productName = product.find_element(By.XPATH, "div/h4/a").text
-            if productName == "Blackberry":
+            if productName == product_name:
                 product.find_element(By.XPATH, "div/button").click()
 
 

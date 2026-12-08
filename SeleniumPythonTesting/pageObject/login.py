@@ -12,9 +12,9 @@ class LoginPage:
         self.sign_button = (By.ID, "signInBtn")
 
 
-    def login(self):
-        self.driver.find_element(*self.username_input).send_keys("rahulshettyacademy")
-        self.driver.find_element(*self.password_input).send_keys("Learning@830$3mK2")
+    def login(self, username, password):
+        self.driver.find_element(*self.username_input).send_keys(username)
+        self.driver.find_element(*self.password_input).send_keys(password)
         self.driver.find_element(*self.sign_button).click()
         shop_page = ShopPage(self.driver)
         return shop_page

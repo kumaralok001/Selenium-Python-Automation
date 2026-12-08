@@ -7,9 +7,9 @@ class Checkout_Confirmation:
     def __init__(self, driver):
         self.driver = driver
         self.checkout_button = (By.CSS_SELECTOR, "button[class='btn btn-success']")
-        self.county_input = (By.CSS_SELECTOR, "input[id='country']")
-        self.county_option = (By.LINK_TEXT, "India")
-        self.checkbox = (By.XPATH, "//[@class='checkbox checkbox']")
+        self.country_input = (By.CSS_SELECTOR, "input[id='country']")
+        self.country_option = (By.LINK_TEXT, "India")
+        self.checkbox = (By.XPATH, "//div[@class='checkbox checkbox-primary']")
         self.submit_button = (By.CSS_SELECTOR, "[type='submit']")
         self.success_message = (By.CLASS_NAME, "alert-success")
 
@@ -22,10 +22,10 @@ class Checkout_Confirmation:
 
     def enter_delivery_address(self, countryName):
 
-        self.driver.find_element(*self.county_input).send_keys(countryName)
+        self.driver.find_element(*self.country_input).send_keys(countryName)
         wait = WebDriverWait(self.driver, 10)
-        wait.until(expected_conditions.presence_of_element_located((self.county_option)))
-        self.driver.find_element(*self.county_option).click()
+        wait.until(expected_conditions.presence_of_element_located(self.country_option))
+        self.driver.find_element(*self.country_option).click()
         #checkbox = self.driver.find_element(*self.checkbox)
         #self.driver.execute_script("arguments[0].click();", checkbox)
         #self.driver.find_element(By.CSS_SELECTOR, "input[type='submit']").click()

@@ -5,8 +5,6 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-
-from pageObject import checkout_confirmation
 from pageObject.ShopPage import ShopPage
 from pageObject.login import LoginPage
 
@@ -22,9 +20,9 @@ def test_e2e(browserInstance):
     driver.maximize_window()
     shop_page.add_product_to_cart("Blackberry")
     checkout_confirmation = shop_page.goToCart()
+    checkout_confirmation.checkout()
     checkout_confirmation.enter_delivery_address("ind")
     checkout_confirmation.validate_order()
-
 
 
     #driver.find_element(By.CSS_SELECTOR, "a[class*='btn-primary']").click()
